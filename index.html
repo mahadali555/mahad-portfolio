@@ -581,6 +581,78 @@ html[data-motion=off] *,html[data-motion=off] *:before,html[data-motion=off] *:a
   </div></div>
 </section>
 
+
+<!-- PROJECTS -->
+<style>
+#projects .pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.2vw,32px);margin-top:clamp(40px,5vw,64px)}
+.pcard{position:relative;display:flex;flex-direction:column;background:var(--bg2);border:1px solid var(--line);border-radius:26px;padding:clamp(12px,1.2vw,16px);transition:border-color .4s}
+.pcard:hover{border-color:var(--line2)}
+.pcard:nth-child(2){transition-delay:.15s}
+.pshot{position:relative;display:block;aspect-ratio:16/10;border-radius:16px;overflow:hidden;background:var(--card)}
+.pshot .bar{position:absolute;left:0;right:0;top:0;height:30px;display:flex;align-items:center;gap:6px;padding:0 12px;background:rgba(11,12,15,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:2}
+.pshot .bar i{width:8px;height:8px;border-radius:50%;background:rgba(237,239,243,.22)}
+.pshot .bar span{margin-left:10px;font-size:11.5px;color:var(--mid);letter-spacing:.01em}
+.pshot img{position:absolute;left:0;top:30px;width:100%;height:calc(100% - 30px + 12%);object-fit:cover;object-position:top center;transform:translateY(var(--py,-5%));transition:scale .9s cubic-bezier(.2,.8,.2,1)}
+.pcard:hover .pshot img{scale:1.05}
+.pview{position:absolute;right:16px;bottom:16px;z-index:3;display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px;border-radius:99px;background:var(--acc);color:var(--accink);font-size:13px;font-weight:600;opacity:0;transform:translateY(10px);transition:opacity .4s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.pcard:hover .pview,.pshot:focus-visible .pview{opacity:1;transform:none}
+.pbody{padding:clamp(18px,2vw,26px) clamp(8px,1vw,14px) clamp(8px,1vw,12px);display:flex;flex-direction:column;gap:14px;flex:1}
+.pmeta{display:flex;flex-wrap:wrap;gap:8px}
+.pmeta span{display:inline-flex;align-items:center;gap:7px;height:28px;padding:0 12px;border-radius:99px;border:1px solid var(--line2);font-size:12.5px;color:var(--mid)}
+.pmeta .live::before{content:"";width:7px;height:7px;border-radius:50%;background:#3DDC84;box-shadow:0 0 0 3px rgba(61,220,132,.18)}
+.pmeta .acc{color:var(--acc2);border-color:rgba(var(--accrgb),.35)}
+.pbody h3{font-family:'Michroma',sans-serif;text-transform:uppercase;font-weight:400;font-size:clamp(20px,2vw,28px);letter-spacing:.03em;line-height:1.2}
+.pbody p{color:var(--mid);font-size:15.5px;line-height:1.65;max-width:52ch}
+.ptags{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:2px;font-size:13px;color:var(--dim)}
+.ptags li{list-style:none;display:flex;align-items:center;gap:8px}
+.ptags li::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--acc)}
+.pcta{margin-top:auto;padding-top:8px;display:flex;flex-wrap:wrap;gap:10px}
+@media (max-width:860px){#projects .pgrid{grid-template-columns:minmax(0,1fr)}.pview{display:none}}
+</style>
+<section id="projects" class="sec" aria-label="Selected projects">
+  <div class="wrap">
+    <div class="head rv">
+      <h2 class="h2">Selected projects</h2>
+      <p class="lead">Two recent builds: a live website for a client, and a concept redesign I made to show a business what its site could be.</p>
+    </div>
+    <div class="pgrid">
+      <article class="pcard rv">
+        <a class="pshot" href="https://citevale.com" target="_blank" rel="noopener" aria-label="Open citevale.com">
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>citevale.com</span></div>
+          <img src="img/prj-citevale.webp" alt="Citevale homepage hero with AI search answer cards" loading="lazy" decoding="async" width="1440" height="900">
+          <span class="pview" aria-hidden="true">Visit site</span>
+        </a>
+        <div class="pbody">
+          <div class="pmeta"><span class="live">Live</span><span>Client project</span><span>2026</span></div>
+          <h3>Citevale</h3>
+          <p>A full website for a B2B SEO and AI search agency: 20+ pages, pinned scroll stories and a booking flow, shipped through a custom WordPress plugin.</p>
+          <ul class="ptags"><li>WordPress plugin</li><li>Pinned scroll</li><li>Responsive to 300px</li></ul>
+          <div class="pcta"><a class="btn pri" href="https://citevale.com" target="_blank" rel="noopener">Visit citevale.com <i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i></a><a class="btn gho" href="#case">Read the case study</a></div>
+        </div>
+      </article>
+      <article class="pcard rv">
+        <a class="pshot" href="https://claude.ai/artifact/KNr2GW1yi2zuVrpqFT5sPK?sk=V6BiCEZSMvbZc96wi5lLOQ" target="_blank" rel="noopener" aria-label="Open the MTN MOD demo">
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>MTN MOD demo</span></div>
+          <img src="img/prj-mtnmod.webp" alt="MTN MOD concept hero: modern pool house and pool in front of the Wasatch mountains" loading="lazy" decoding="async" width="1440" height="900">
+          <span class="pview" aria-hidden="true">View demo</span>
+        </a>
+        <div class="pbody">
+          <div class="pmeta"><span class="acc">Concept redesign</span><span>Luxury pool builder, Utah</span><span>2026</span></div>
+          <h3>MTN MOD</h3>
+          <p>A one-page home page redesign for a luxury pool and landscape builder: a waterline intro, a mountain hero, and a scroll-pinned four-step process.</p>
+          <ul class="ptags"><li>GSAP and Lenis</li><li>Intro animation</li><li>Scroll storytelling</li></ul>
+          <div class="pcta"><a class="btn pri" href="https://claude.ai/artifact/KNr2GW1yi2zuVrpqFT5sPK?sk=V6BiCEZSMvbZc96wi5lLOQ" target="_blank" rel="noopener">View live demo <i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i></a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+<script>
+(()=>{const shots=[...document.querySelectorAll('#projects .pshot')];let raf=0;
+const upd=()=>{raf=0;const vh=innerHeight;shots.forEach(s=>{const r=s.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;const t=(r.top+r.height/2-vh/2)/vh;s.style.setProperty('--py',Math.max(-10,Math.min(0,-5-t*6)).toFixed(2)+'%')})};
+addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});addEventListener('resize',upd);upd();})();
+</script>
+
 <!-- SERVICES -->
 <section id="services" class="sec" aria-label="Services"><div class="wrap">
   <div class="rv"><h2 class="h2">What I can build for you</h2><p class="lead">One developer from design to launch, so nothing gets lost between a designer, a developer and an SEO.</p></div>
